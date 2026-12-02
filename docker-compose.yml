@@ -1,0 +1,7 @@
+services:
+  pfoetchen:
+    build: .
+    container_name: pfoetchen
+    ports:
+      - "8080:80"
+    restart: unless-stopped
