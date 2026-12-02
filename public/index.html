@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pfötchen</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hud" class="hidden">
+    <span id="hud-level"></span>
+    <span class="sp"></span>
+    <span id="hud-items"></span>
+    <span id="hud-time"></span>
+    <button id="btn-pause" title="Pause (Esc)">⏸</button>
+    <button id="btn-mute" title="Ton an/aus (M)">🔊</button>
+  </div>
+
+  <div id="stage"><canvas id="game"></canvas></div>
+  <div id="hint"></div>
+
+  <div id="menu" class="overlay">
+    <div class="card">
+      <h1>🐶 Pfötchen 🐱</h1>
+      <p class="sub">Ein Koop-Abenteuer für zwei an einer Tastatur</p>
+      <div class="controls">
+        <div class="pl dog">
+          <h3>🐶 Hund</h3>
+          <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> laufen</p>
+          <p><kbd>Leertaste</kbd> springen</p>
+          <p class="ab">Schiebt Kisten · schwimmt · buddelt unter Zäunen durch</p>
+        </div>
+        <div class="pl cat">
+          <h3>🐱 Katze</h3>
+          <p><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> laufen</p>
+          <p><kbd>Enter</kbd> springen</p>
+          <p class="ab">Springt hoch und weit · passt durch Katzenklappen · hasst Wasser</p>
+        </div>
+      </div>
+      <p class="small">Ziel: Beide Tiere auf die goldene Matte. <kbd>R</kbd> Neustart · <kbd>Esc</kbd> Pause · <kbd>M</kbd> Ton · Gamepads gehen auch.</p>
+      <div id="levels"></div>
+      <button id="btn-start" class="big">Los geht's!</button>
+    </div>
+  </div>
+
+  <div id="won" class="overlay hidden">
+    <div class="card">
+      <h2 id="won-title">Geschafft!</h2>
+      <p id="won-text"></p>
+      <div class="row">
+        <button id="btn-next" class="big">Weiter (Enter)</button>
+        <button id="btn-retry">Nochmal (R)</button>
+        <button id="btn-menu">Menü (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="paused" class="overlay hidden">
+    <div class="card">
+      <h2>Pause</h2>
+      <div class="row">
+        <button id="btn-resume" class="big">Weiter (Esc)</button>
+        <button id="btn-restart">Neustart (R)</button>
+        <button id="btn-quit">Menü (Q)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
